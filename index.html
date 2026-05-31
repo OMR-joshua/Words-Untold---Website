@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Words Untold 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       GLOBAL AMBIENT LAYER — petals, clouds, sparkles
+       ============================================================ -->
+  <div id="ambient-layer" aria-hidden="true">
+    <div id="petal-container"></div>
+    <div id="cloud-container"></div>
+    <div id="sparkle-container"></div>
+  </div>
+
+  <!-- ============================================================
+       MUSIC BUTTON
+       ============================================================ -->
+  <button id="music-btn" aria-label="Toggle music" title="Toggle music">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- ============================================================
+       AUDIO — replace src with your own audio file path
+       ============================================================ -->
+  <!-- 🎵 REPLACE: swap the src below with your audio file, e.g. "music/your-song.mp3" -->
+  <audio id="bg-music" loop>
+    <source src="music/Warm-Memories-Emotional-Inspiring-Piano(chosic.com).mp3" type="audio/mpeg" />
+    <!-- Fallback: you may also add an .ogg source here -->
+  </audio>
+
+  <!-- ============================================================
+       SECTION 1 — OPENING SCREEN
+       ============================================================ -->
+  <section id="section-opening" class="section section--full section--opening active-section">
+    <!-- Decorative floating hearts background -->
+    <div class="opening-hearts" aria-hidden="true">
+      <span class="h-heart" style="--d:0s;--x:10%;--s:0.6">🌸</span>
+      <span class="h-heart" style="--d:1.2s;--x:30%;--s:0.4">💕</span>
+      <span class="h-heart" style="--d:0.5s;--x:55%;--s:0.8">🌸</span>
+      <span class="h-heart" style="--d:2s;--x:75%;--s:0.5">💖</span>
+      <span class="h-heart" style="--d:1.5s;--x:88%;--s:0.7">🌸</span>
+      <span class="h-heart" style="--d:0.8s;--x:42%;--s:0.3">💕</span>
+    </div>
+
+    <div class="opening-card">
+      <!-- My Melody–style bow icon -->
+      <div class="melody-bow" aria-hidden="true">
+        <svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="35" cy="30" rx="32" ry="22" fill="#ff9ec4" opacity="0.9"/>
+          <ellipse cx="85" cy="30" rx="32" ry="22" fill="#ff9ec4" opacity="0.9"/>
+          <ellipse cx="35" cy="30" rx="20" ry="13" fill="#ffb8d8" opacity="0.7"/>
+          <ellipse cx="85" cy="30" rx="20" ry="13" fill="#ffb8d8" opacity="0.7"/>
+          <circle cx="60" cy="30" r="10" fill="#ff7eb3"/>
+          <circle cx="60" cy="30" r="6" fill="#ff9ec4"/>
+        </svg>
+      </div>
+
+      <h1 class="opening-title">To My Little Princess</h1>
+      <p class="opening-subtitle">A small journey made for you.</p>
+
+      <div class="opening-deco" aria-hidden="true">✿ · · · ✿ · · · ✿</div>
+
+      <button id="begin-btn" class="btn-begin" aria-label="Begin the journey">
+        <span class="btn-begin__text">Begin</span>
+        <span class="btn-begin__icon">🌸</span>
+      </button>
+    </div>
+
+    <!-- Corner decorations -->
+    <div class="corner-deco corner-deco--tl" aria-hidden="true">🌷</div>
+    <div class="corner-deco corner-deco--tr" aria-hidden="true">🌷</div>
+    <div class="corner-deco corner-deco--bl" aria-hidden="true">🌷</div>
+    <div class="corner-deco corner-deco--br" aria-hidden="true">🌷</div>
+  </section>
+
+  <!-- ============================================================
+       MAIN SCROLL CONTAINER (revealed after Begin)
+       ============================================================ -->
+  <main id="main-journey" class="hidden">
+
+    <!-- ==========================================================
+         SECTION 2 — DISTANCE
+         ========================================================== -->
+    <section id="section-distance" class="section section--full section--distance">
+      <div class="section__inner">
+        <!-- Star connection visual -->
+        <div class="star-connection" aria-hidden="true">
+          <div class="star star--left">
+            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="25,5 30,18 44,18 33,27 37,41 25,32 13,41 17,27 6,18 20,18"
+                fill="#ffe4f0" stroke="#ff9ec4" stroke-width="1.5"/>
+            </svg>
+            <span class="star-label">You</span>
+          </div>
+
+          <div class="star-line-wrapper">
+            <svg class="star-line-svg" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+              <path class="star-line-path" d="M10,20 Q100,5 190,20" fill="none"
+                stroke="#ff9ec4" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <!-- Travelling dot -->
+              <circle class="travel-dot" r="5" fill="#ff7eb3">
+                <animateMotion dur="3s" repeatCount="indefinite">
+                  <mpath href="#travel-path"/>
+                </animateMotion>
+              </circle>
+              <path id="travel-path" d="M10,20 Q100,5 190,20" fill="none"/>
+            </svg>
+          </div>
+
+          <div class="star star--right">
+            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="25,5 30,18 44,18 33,27 37,41 25,32 13,41 17,27 6,18 20,18"
+                fill="#ffd6f0" stroke="#cc88bb" stroke-width="1.5"/>
+            </svg>
+            <span class="star-label">Me</span>
+          </div>
+        </div>
+
+        <!-- Distance counter -->
+        <div class="distance-counter">
+          <span id="distance-number" class="distance-number">0</span>
+          <span class="distance-unit">km apart</span>
+        </div>
+
+        <div class="distance-text reveal-on-scroll">
+          <p class="distance-line">"Soon, we may be thousands of kilometres apart."</p>
+          <p class="distance-line distance-line--em">"But distance measures geography."</p>
+          <p class="distance-line distance-line--big">"Not proximity."</p>
+        </div>
+
+        <div class="distance-hearts" aria-hidden="true">💕</div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3 — SUNSHINE (Morning)
+         ========================================================== -->
+    <section id="section-sunshine" class="section section--full section--sunshine">
+      <!-- Sky gradient layers -->
+      <div class="sky-layer sky-layer--morning" aria-hidden="true"></div>
+
+      <!-- Animated sun -->
+      <div class="sun-wrapper" aria-hidden="true">
+        <div class="sun">
+          <div class="sun__core"></div>
+          <div class="sun__rays"></div>
+          <div class="sun__glow"></div>
+        </div>
+      </div>
+
+      <!-- Birds -->
+      <div class="birds" aria-hidden="true">
+        <span class="bird" style="--bd:0s;--bx:20%">🕊️</span>
+        <span class="bird" style="--bd:0.6s;--bx:40%">🕊️</span>
+        <span class="bird" style="--bd:1.2s;--bx:65%">🕊️</span>
+      </div>
+
+      <div class="section__inner section__inner--sky">
+        <div class="sky-card reveal-on-scroll">
+          <div class="sky-card__icon">☀️</div>
+          <h2 class="sky-card__title">You are my 7 a.m. </h2>
+          <!-- 🖊️ REPLACE: Write your morning/sunshine message below -->
+          <p class="sky-card__text">
+            The dawn cracks open, you are like my sunrise that shines a beautiful start ahead to my day. You became the reason I wake up, with hope, with energy, with expectation.<br/><br/>
+            <em>"The sun in my heart rises, the day I met you."</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4 — SUNSET
+         ========================================================== -->
+    <section id="section-sunset" class="section section--full section--sunset">
+      <div class="sky-layer sky-layer--sunset" aria-hidden="true"></div>
+
+      <!-- Sun descending into horizon -->
+      <div class="sunset-sun-wrapper" aria-hidden="true">
+        <div class="sunset-sun"></div>
+        <div class="sunset-horizon"></div>
+        <div class="sunset-reflection"></div>
+      </div>
+
+      <div class="section__inner section__inner--sky">
+        <div class="sky-card sky-card--sunset reveal-on-scroll">
+          <div class="sky-card__icon">🌅</div>
+          <h2 class="sky-card__title">You are my Golden Hour</h2>
+          <!-- 🖊️ REPLACE: Write your sunset message below -->
+          <p class="sky-card__text">
+            As the sun sets, it paints the sky with hues of orange and pink, just like you bring warmth and color to my life. You are my golden hour, the moment I cherish the most.<br/><br/>
+            <em>"Every sunset reminds me that even the most beautiful things need rest…"</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 5 — MOONLIGHT
+         ========================================================== -->
+    <section id="section-moonlight" class="section section--full section--moonlight">
+      <div class="sky-layer sky-layer--night" aria-hidden="true"></div>
+
+      <!-- Moon -->
+      <div class="moon-wrapper" aria-hidden="true">
+        <div class="moon">
+          <div class="moon__face">🌙</div>
+          <div class="moon__glow"></div>
+        </div>
+      </div>
+
+      <!-- Twinkling stars field -->
+      <div id="stars-field" aria-hidden="true"></div>
+
+      <div class="section__inner section__inner--sky">
+        <div class="sky-card sky-card--night reveal-on-scroll">
+          <div class="sky-card__icon">🌙</div>
+          <h2 class="sky-card__title">Under the Same Moon</h2>
+          <!-- 🖊️ REPLACE: Write your moonlight message below -->
+          <p class="sky-card__text">
+            On those days when we are apart, the night sky might not be comforting, but endless. It could be so beautiful, in a way that it almost hurts. Maybe the nights without you isn't as infinite as it seems, just unfinished. <br/><br/>
+            <em>"Look up whenever you feel alone. I am looking at the same sky…"</em>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 6 — TULIP INTERACTION
+         ========================================================== -->
+    <section id="section-tulip" class="section section--full section--tulip">
+      <div class="section__inner">
+        <div class="tulip-header reveal-on-scroll">
+          <h2 class="section-title">Tulip that speaks</h2>
+          <p class="section-subtitle">Click onto the petals 🌷</p>
+        </div>
+
+        <div class="tulip-scene">
+          <!-- TULIP SVG — 8 clickable petals -->
+          <div class="tulip-wrapper" id="tulip-wrapper">
+            <svg id="tulip-svg" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive tulip flower">
+
+              <!-- Stem & leaves -->
+              <path d="M160,380 Q155,300 160,240" stroke="#7ec87e" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <!-- Left leaf -->
+              <path d="M158,320 Q120,290 115,260 Q140,270 160,300" fill="#a8d8a8" opacity="0.9"/>
+              <!-- Right leaf -->
+              <path d="M162,295 Q200,265 210,240 Q185,255 160,280" fill="#a8d8a8" opacity="0.9"/>
+
+              <!-- === PETALS (8 total) === -->
+              <!-- Each petal: data-reason index, title for screen reader -->
+
+              <!-- Petal 1 — back-left -->
+              <g class="tulip-petal" data-petal="1" tabindex="0" role="button" aria-label="Petal 1 - click to reveal reason 1">
+                <ellipse cx="120" cy="175" rx="30" ry="55"
+                  transform="rotate(-35 120 175)"
+                  fill="#ff9ec4" stroke="#ff7eb3" stroke-width="1.5" opacity="0.85"/>
+              </g>
+
+              <!-- Petal 2 — back-right -->
+              <g class="tulip-petal" data-petal="2" tabindex="0" role="button" aria-label="Petal 2 - click to reveal reason 2">
+                <ellipse cx="200" cy="175" rx="30" ry="55"
+                  transform="rotate(35 200 175)"
+                  fill="#ffb8d8" stroke="#ff9ec4" stroke-width="1.5" opacity="0.85"/>
+              </g>
+
+              <!-- Petal 3 — back-top-left -->
+              <g class="tulip-petal" data-petal="3" tabindex="0" role="button" aria-label="Petal 3 - click to reveal reason 3">
+                <ellipse cx="138" cy="140" rx="25" ry="50"
+                  transform="rotate(-20 138 140)"
+                  fill="#ffd6f0" stroke="#ffaad8" stroke-width="1.5" opacity="0.85"/>
+              </g>
+
+              <!-- Petal 4 — back-top-right -->
+              <g class="tulip-petal" data-petal="4" tabindex="0" role="button" aria-label="Petal 4 - click to reveal reason 4">
+                <ellipse cx="182" cy="140" rx="25" ry="50"
+                  transform="rotate(20 182 140)"
+                  fill="#ffcce8" stroke="#ff9ec4" stroke-width="1.5" opacity="0.85"/>
+              </g>
+
+              <!-- Petal 5 — top-center -->
+              <g class="tulip-petal" data-petal="5" tabindex="0" role="button" aria-label="Petal 5 - click to reveal reason 5">
+                <ellipse cx="160" cy="125" rx="22" ry="52"
+                  fill="#ff85c0" stroke="#ff6aac" stroke-width="1.5" opacity="0.9"/>
+              </g>
+
+              <!-- Petal 6 — mid-left -->
+              <g class="tulip-petal" data-petal="6" tabindex="0" role="button" aria-label="Petal 6 - click to reveal reason 6">
+                <ellipse cx="108" cy="195" rx="28" ry="48"
+                  transform="rotate(-50 108 195)"
+                  fill="#ffaad8" stroke="#ff85c0" stroke-width="1.5" opacity="0.85"/>
+              </g>
+
+              <!-- Petal 7 — mid-right -->
+              <g class="tulip-petal" data-petal="7" tabindex="0" role="button" aria-label="Petal 7 - click to reveal reason 7">
+                <ellipse cx="212" cy="195" rx="28" ry="48"
+                  transform="rotate(50 212 195)"
+                  fill="#ffc2e0" stroke="#ff9ec4" stroke-width="1.5" opacity="0.85"/>
+              </g>
+
+              <!-- Petal 8 — center front -->
+              <g class="tulip-petal" data-petal="8" tabindex="0" role="button" aria-label="Petal 8 - click to reveal reason 8">
+                <ellipse cx="160" cy="210" rx="24" ry="46"
+                  fill="#ff7eb3" stroke="#ff5c9e" stroke-width="1.5" opacity="0.9"/>
+              </g>
+
+              <!-- Tulip center / stamen -->
+              <ellipse cx="160" cy="185" rx="22" ry="28" fill="#ffe4f4" stroke="#ffb8d8" stroke-width="2"/>
+              <ellipse cx="160" cy="185" rx="12" ry="16" fill="#ffd6ec" opacity="0.8"/>
+              <circle cx="160" cy="178" r="4" fill="#ff9ec4"/>
+
+            </svg>
+          </div>
+
+          <!-- Reason popup -->
+          <div id="petal-popup" class="petal-popup hidden" role="status" aria-live="polite">
+            <div class="petal-popup__inner">
+              <span class="petal-popup__number"></span>
+              <p class="petal-popup__text"></p>
+              <button class="petal-popup__close" aria-label="Close">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress dots -->
+        <div class="tulip-progress" id="tulip-progress" aria-label="Petals revealed">
+          <span class="progress-dot active" data-dot="1"></span>
+          <span class="progress-dot" data-dot="2"></span>
+          <span class="progress-dot" data-dot="3"></span>
+          <span class="progress-dot" data-dot="4"></span>
+          <span class="progress-dot" data-dot="5"></span>
+          <span class="progress-dot" data-dot="6"></span>
+          <span class="progress-dot" data-dot="7"></span>
+          <span class="progress-dot" data-dot="8"></span>
+        </div>
+
+        <!-- Final message shown after all petals removed -->
+        <div id="tulip-final" class="tulip-final hidden" role="status" aria-live="polite">
+          <div class="tulip-final__card">
+            <div class="tulip-final__emoji">🌸</div>
+            <p class="tulip-final__text">"Every petal tells me why choosing you is easy."</p>
+            <div class="tulip-final__hearts" aria-hidden="true">💕 💖 💕</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 7 — EMERGENCY BEETROOT CONTAINMENT TEST
+         ========================================================== -->
+    <section id="section-beetroot" class="section section--full section--beetroot">
+      <div class="section__inner beet-containment-inner">
+
+        <!-- Alert Banner -->
+        <div class="beet-alert reveal-on-scroll" role="alert" aria-live="assertive">
+          <div class="beet-alert__lights">
+            <span class="alert-light"></span>
+            <span class="alert-light"></span>
+            <span class="alert-light"></span>
+          </div>
+          <div class="beet-alert__text">⚠️ EMERGENCY: Beetroot Army Approaching ⚠️</div>
+          <div class="beet-alert__lights">
+            <span class="alert-light"></span>
+            <span class="alert-light"></span>
+            <span class="alert-light"></span>
+          </div>
+        </div>
+
+        <!-- Section Title -->
+        <div class="beet-title-block reveal-on-scroll">
+          <h2 class="section-title beet-main-title">Emergency Beetroot<br/>Containment Test</h2>
+          <p class="section-subtitle beet-subtitle">To protect your love, complete the mission before time runs out.</p>
+        </div>
+
+        <!-- Beetroot Army (marching display) -->
+        <div id="beet-army" class="beet-army" aria-label="Advancing beetroot army"></div>
+
+        <!-- ── CHALLENGE CARD (idle / active) ── -->
+        <div id="beet-challenge-card" class="beet-challenge-card reveal-on-scroll" aria-label="Word challenge">
+
+          <!-- Mission briefing header -->
+          <div class="beet-challenge-header">
+            <span class="beet-challenge-header__icon">🛡️</span>
+            <span class="beet-challenge-header__text">ACTIVATE ANTI-BEETROOT DEFENSE</span>
+          </div>
+
+          <!-- Sentence display -->
+          <div class="beet-sentence-wrap" aria-live="polite">
+            <p id="beet-sentence-display" class="beet-sentence"></p>
+          </div>
+
+          <!-- Timer ring -->
+          <div class="beet-timer-ring-wrap" aria-hidden="true">
+            <svg class="beet-timer-svg" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+              <circle class="beet-timer-track" cx="40" cy="40" r="34"/>
+              <circle id="beet-timer-arc" class="beet-timer-arc" cx="40" cy="40" r="34"/>
+            </svg>
+            <span id="beet-timer-num" class="beet-timer-num" aria-label="Seconds remaining">10</span>
+          </div>
+
+          <!-- Input area -->
+          <div class="beet-input-row">
+            <input
+              id="beet-answer-input"
+              type="text"
+              class="beet-input"
+              placeholder="Type your answer…"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              aria-label="Type the missing word"
+              maxlength="40"
+            />
+            <button id="beet-submit-btn" class="beet-submit-btn" aria-label="Submit answer">
+              <span>GO</span>
+              <span class="beet-submit-btn__icon">🌸</span>
+            </button>
+          </div>
+
+          <!-- Start / hint text -->
+          <p id="beet-hint-text" class="beet-hint">Press GO to start the countdown!</p>
+
+        </div><!-- /#beet-challenge-card -->
+
+        <!-- ── SUCCESS STATE ── -->
+        <div id="beet-success" class="beet-result-panel beet-success hidden" role="status" aria-live="polite">
+          <div class="beet-success__confetti-wrap" id="beet-confetti-wrap" aria-hidden="true"></div>
+          <div class="beet-result-card beet-success__card">
+            <div class="beet-result-card__top">
+              <p class="beet-success__headline">KEEP YOUR PROMISE 🌸</p>
+              <div class="beet-sushi-parade" id="beet-sushi-parade" aria-hidden="true"></div>
+            </div>
+            <p class="beet-result-card__sub">Days even when things don't go in our favor, if we fight together... <br/>We can turn those moments into sushi. 🍣</p>
+            <div class="beet-result-card__hearts" aria-hidden="true">
+              <span class="r-heart" style="--rd:0s">💖</span>
+              <span class="r-heart" style="--rd:0.15s">🌸</span>
+              <span class="r-heart" style="--rd:0.3s">💕</span>
+              <span class="r-heart" style="--rd:0.45s">✨</span>
+              <span class="r-heart" style="--rd:0.6s">💖</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── FAILURE STATE ── -->
+        <div id="beet-failure" class="beet-result-panel beet-failure hidden" role="alert" aria-live="assertive">
+          <!-- Cracked glass overlay -->
+          <div id="beet-crack-overlay" class="beet-crack-overlay" aria-hidden="true">
+            <svg class="beet-crack-svg" viewBox="0 0 400 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="crack-line crack-line--1" d="M200,0 L180,90 L220,130 L160,240 L210,280 L150,400"/>
+              <path class="crack-line crack-line--2" d="M200,0 L240,70 L200,130 L260,210 L220,300 L270,420"/>
+              <path class="crack-line crack-line--3" d="M180,90 L100,150 L130,220 L60,300"/>
+              <path class="crack-line crack-line--4" d="M220,130 L310,180 L280,260 L340,340"/>
+              <path class="crack-line crack-line--5" d="M160,240 L80,290 L110,370 L40,460"/>
+              <path class="crack-line crack-line--6" d="M260,210 L350,250 L320,340 L400,400"/>
+              <!-- Shatter chips -->
+              <polygon class="crack-chip" points="190,30 205,10 215,35 200,50"/>
+              <polygon class="crack-chip" points="165,100 180,80 195,105 178,115"/>
+              <polygon class="crack-chip" points="230,160 248,140 255,165 238,175"/>
+              <polygon class="crack-chip" points="145,260 162,242 170,268 152,278"/>
+            </svg>
+          </div>
+
+          <div class="beet-result-card beet-failure__card">
+            <div class="beet-failure__melody-face" aria-label="Sad My Melody face">
+              <!-- Sad melody SVG placeholder -->
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="beet-melody-svg">
+                <circle cx="50" cy="54" r="38" fill="#ffe4f0"/>
+                <!-- Ears -->
+                <ellipse cx="18" cy="30" rx="14" ry="20" fill="#ff9ec4" transform="rotate(-15 18 30)"/>
+                <ellipse cx="82" cy="30" rx="14" ry="20" fill="#ff9ec4" transform="rotate(15 82 30)"/>
+                <ellipse cx="18" cy="30" rx="8" ry="12" fill="#ffcce8" transform="rotate(-15 18 30)"/>
+                <ellipse cx="82" cy="30" rx="8" ry="12" fill="#ffcce8" transform="rotate(15 82 30)"/>
+                <!-- Eyes (sad) -->
+                <ellipse cx="38" cy="54" rx="5" ry="6" fill="#5a3a4a"/>
+                <ellipse cx="62" cy="54" rx="5" ry="6" fill="#5a3a4a"/>
+                <ellipse cx="36" cy="53" rx="2" ry="2" fill="white"/>
+                <ellipse cx="60" cy="53" rx="2" ry="2" fill="white"/>
+                <!-- Sad eyebrows -->
+                <path d="M33,46 Q38,43 43,46" stroke="#5a3a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M57,46 Q62,43 67,46" stroke="#5a3a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <!-- Sad mouth -->
+                <path d="M40,70 Q50,64 60,70" stroke="#c07090" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Nose dot -->
+                <circle cx="50" cy="62" r="2.5" fill="#ffaad8"/>
+                <!-- Tear -->
+                <ellipse cx="34" cy="62" rx="2" ry="3" fill="#aaddff" opacity="0.8"/>
+                <ellipse cx="66" cy="62" rx="2" ry="3" fill="#aaddff" opacity="0.8"/>
+                <!-- Bow -->
+                <ellipse cx="34" cy="18" rx="10" ry="7" fill="#ff9ec4" transform="rotate(-10 34 18)"/>
+                <ellipse cx="50" cy="14" rx="10" ry="7" fill="#ff9ec4" transform="rotate(10 50 14)"/>
+                <circle cx="42" cy="16" r="5" fill="#ff7eb3"/>
+              </svg>
+            </div>
+            <p class="beet-failure__headline">Mission Failed 💔</p>
+            <p class="beet-failure__body">Oh no…<br/>The beetroot army won.<br/><br/>Please try again.</p>
+            <button id="beet-retry-btn" class="beet-retry-btn" aria-label="Try again">
+              Try Again 🌷
+            </button>
+          </div>
+        </div><!-- /#beet-failure -->
+
+        <!-- legacy tagline kept for spacing (hidden in JS) -->
+        <p class="beet-tagline" id="beet-old-tagline" style="display:none">
+          Don't worry, they are afraid of hugs. 🤗<br/>
+          <span class="beet-small">Protection services: fully operational.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 8 — BALLOON PROTECTION GAME
+         ========================================================== -->
+    <section id="section-game" class="section section--full section--game">
+      <div class="section__inner">
+        <div class="game-header reveal-on-scroll">
+          <h2 class="section-title">Experience Being Haley's Protector</h2>
+          <p class="section-subtitle">Protecting you looks like this... 🎈</p>
+        </div>
+
+        <!-- Game HUD -->
+        <div class="game-hud">
+          <div class="hud-item">
+            <span class="hud-label">TIME</span>
+            <span id="game-timer" class="hud-value">15</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">LIVES</span>
+            <span id="game-lives" class="hud-value">💖💖💖</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">SCORE</span>
+            <span id="game-score" class="hud-value">0</span>
+          </div>
+        </div>
+
+        <!-- Game canvas wrapper -->
+        <div class="game-canvas-wrapper">
+          <canvas id="game-canvas" width="340" height="420" role="application" aria-label="Balloon protection mini-game"></canvas>
+
+          <!-- Game overlays -->
+          <div id="game-overlay-start" class="game-overlay game-overlay--start">
+            <div class="game-overlay__card">
+              <div class="game-overlay__emoji">🎈</div>
+              <h3>Protect the Balloon!</h3>
+              <p>Move the shield (mouse / touch)<br/>to block falling obstacles.</p>
+              <p class="game-overlay__duration">⏱️ 15 seconds</p>
+              <button id="game-start-btn" class="btn-game-start">Start Mission</button>
+            </div>
+          </div>
+
+          <div id="game-overlay-win" class="game-overlay game-overlay--win hidden">
+            <div class="game-overlay__card game-overlay__card--win">
+              <div class="game-overlay__emoji">🎖️</div>
+              <h3>Mission Complete.</h3>
+              <p>"Protecting you from the damages doesn't hurt, as long as you are safe."</p>
+              <p class="game-overlay__score">Score: <span id="win-score">0</span></p>
+              <button id="game-replay-btn" class="btn-game-start">Play Again</button>
+            </div>
+          </div>
+
+          <div id="game-overlay-lose" class="game-overlay game-overlay--lose hidden">
+            <div class="game-overlay__card game-overlay__card--lose">
+              <div class="game-overlay__emoji">💔</div>
+              <h3>Try Again!</h3>
+              <p>Play properly Haley. You know I will sweep all the obstacles away if that's the real me. 💪</p>
+              <button id="game-retry-btn" class="btn-game-start">Retry</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="game-note reveal-on-scroll">
+          <em>Drag / swipe to move the shield. Protect the balloon for 15 seconds!</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 9 — FINAL LETTER
+         ========================================================== -->
+    <section id="section-letter" class="section section--full section--letter">
+      <div class="section__inner">
+        <div class="letter-header reveal-on-scroll">
+          <h2 class="section-title">One Last Thing…</h2>
+          <p class="section-subtitle">Click the envelope to open it 💌</p>
+          <p class="section-subtitle">(the letter will appear on top)</p>
+        </div>`
+
+        <!-- Envelope -->
+        <div id="envelope-wrapper" class="envelope-wrapper reveal-on-scroll">
+          <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Click to open the letter" aria-expanded="false">
+            <!-- Envelope body -->
+            <div class="envelope__body">
+              <!-- Bottom triangle flap -->
+              <div class="envelope__bottom-fold"></div>
+              <!-- Left fold -->
+              <div class="envelope__left-fold"></div>
+              <!-- Right fold -->
+              <div class="envelope__right-fold"></div>
+              <!-- Seal -->
+              <div class="envelope__seal">
+                <span>💌</span>
+              </div>
+              <!-- Top flap (opens) -->
+              <div class="envelope__flap">
+                <div class="envelope__flap-inner"></div>
+              </div>
+            </div>
+
+            <!-- Letter inside (slides out) -->
+            <div class="envelope__letter" id="letter-paper">
+              <div class="letter-content">
+                <div class="letter-deco" aria-hidden="true">🌸 · · · 🌸</div>
+                <p class="letter-greeting">My Dearest Haley,</p>
+
+                <!-- 🖊️ REPLACE: Write your full letter below. Remove the placeholder paragraphs. -->
+                <div class="letter-body">
+                  <p>I remember you once told me that my letters are rarely about the “good things.” So if you're expecting this to be something different... well, you'll have to feel it for yourself. 😝
+
+<p>The urge to make this presentation for you was rather spontaneous. Still, I think it gives me a chance to express something that letters often do better than anything else.</p>
+
+<p>Being with you for this long (I count it from the very first day we met) has woven you into the flesh of my heart. It no longer beats merely to keep me alive; it beats because you exist within it. You probably have no idea how much I would hate time if it were a living thing, perhaps even more than you hate beetroot. It feels unfair that every hour spent with you disappears like a single second.
+
+<p>In fact, I am convinced that time must be a "he." He is always jealous whenever I am with you, so he rushes past us on purpose. Sometimes I wonder whether I age faster under his swift current whenever I am by your side.</p>
+
+<p>I remember you telling me that you like roller coasters because of the adrenaline they bring. Thinking about it now, I have never heard anyone say they love roller coasters because the tracks go up and down. Yet, in a way, our relationship feels much like one.</p>
+
+<p>Whenever we rise, no matter how slowly, I call it an ascent. When we drift downward, I call it a descent. And when everything happens too quickly, I call it a fall.</p>
+
+<p>Some days, we are overwhelmed by an intense urge to express our love. Some days, we quietly take care of one another, showing affection in the smallest ways. Some days, we argue and throw careless words at each other. And some days, we lose ourselves and make decisions we later wish we could take back.</p>
+
+<p>Adrenaline may not have been part of the plan, but all of those moments have left their mark on my heart. They have made it race with excitement, tighten with anxiousness, and sometimes ache without rest. Yet perhaps that is what makes the ride meaningful, not because it never climbs or falls, but because, through every turn, every rise, and every drop, I still find myself wanting to stay on it with you.</p>
+
+
+<p>There is something else that has been lingering in my head lately. Soon, unfamiliar seasons will pass outside my window, and new streets will learn my footsteps. Our life will experience changes, as it always does, but among all the changes, I hope that no matter where life decides to place us, we will continue choosing each other.</p>
+
+<p>Not because distance is romantic, not because we promised to, but beacuse after every misunderstanding, every busy schedule, every moment when the outside world demands our attention, we still look for each other, and quietly decide to be with them again.</p>
+
+<p>I believe love is often mistaken for a feeling that simply stays if it is strong enough. To me, it is rather a choice made over and over again. Choosing to listen, choosing to stay, choosing to reach for each other's hand even when pride suggests otherwise. When I leave for Korea, there will inevitably be new experiences, new people, and new chapters waiting for both of us. Changes happen, like I said. However, I do not wish for us to remain unchanged, but I only wish that the changes are kind to us. Deeper conversation with my favourite Haley, steadier trust, gentler understanding.</p>
+
+<p>Last but not least, if that jealous time man insists on moving fast, then I hope the only thing that he succeeds in changing is the size of my love to my darling Haley.</p>
+                </div>
+
+                <div class="letter-signature">
+                  <!-- 🖊️ REPLACE: Your name or nickname -->
+                  <p>Forever yours,</p>
+                  <p class="letter-name">Joshua</p>
+                </div>
+
+                <div class="letter-footer-deco" aria-hidden="true">
+                  <span>💕</span><span>🌸</span><span>💕</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closing message below envelope -->
+        <div id="letter-closing" class="letter-closing hidden" aria-live="polite">
+          <p class="letter-closing__text">
+            And if there is a heaven hidden somewhere within this world, —<br/>
+            <strong>I suspect it is nothing more than the quiet moment beside you, where silence carries great emotions, where our hearts speak in a language no words could ever translate, where time, for a fleeting while, stops for us. 🌸</strong>
+          </p>
+          <div class="letter-closing__hearts" aria-hidden="true">
+            <span class="final-heart" style="--fd:0s">💖</span>
+            <span class="final-heart" style="--fd:0.3s">💕</span>
+            <span class="final-heart" style="--fd:0.6s">💗</span>
+            <span class="final-heart" style="--fd:0.9s">💖</span>
+            <span class="final-heart" style="--fd:1.2s">💕</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main><!-- /#main-journey -->
+
+  <!-- ============================================================
+       SCROLL PROGRESS BAR
+       ============================================================ -->
+  <div id="progress-bar" class="progress-bar" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       SECTION NAV DOTS (mini-map)
+       ============================================================ -->
+  <nav id="section-nav" class="section-nav hidden" aria-label="Section navigation">
+    <button class="nav-dot active" data-target="section-distance" title="Distance" aria-label="Go to Distance section"></button>
+    <button class="nav-dot" data-target="section-sunshine" title="Sunshine" aria-label="Go to Sunshine section"></button>
+    <button class="nav-dot" data-target="section-sunset" title="Sunset" aria-label="Go to Sunset section"></button>
+    <button class="nav-dot" data-target="section-moonlight" title="Moonlight" aria-label="Go to Moonlight section"></button>
+    <button class="nav-dot" data-target="section-tulip" title="Tulip" aria-label="Go to Tulip section"></button>
+    <button class="nav-dot" data-target="section-beetroot" title="Beetroot" aria-label="Go to Beetroot section"></button>
+    <button class="nav-dot" data-target="section-game" title="Game" aria-label="Go to Game section"></button>
+    <button class="nav-dot" data-target="section-letter" title="Letter" aria-label="Go to Letter section"></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
